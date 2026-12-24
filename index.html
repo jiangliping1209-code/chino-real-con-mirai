@@ -252,10 +252,10 @@ function renderLesson() {
   l.dialogue.forEach(line => {
     const lineDiv = document.createElement("div");
     lineDiv.className = "line";
-    let chineseHtml = "";
-    line.words.forEach(w => {
-      chineseHtml += `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`;
-    });
+  let chineseHtml = line.zh;
+line.words.forEach(w => {
+  chineseHtml = chineseHtml.replace(w.zh, `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`);
+});
 
     const audioHtml = line.audio
       ? `<audio controls src="${line.audio}" style="margin-top:8px;width:100%;max-width:280px;"></audio>`
