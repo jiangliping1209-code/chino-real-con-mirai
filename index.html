@@ -249,15 +249,18 @@ function renderLesson() {
 
   const dc = document.getElementById("dialogueContainer");
   dc.innerHTML = "";
-  l.dialogue.forEach(line => {
+   l.dialogue.forEach(line => {
     const lineDiv = document.createElement("div");
     lineDiv.className = "line";
- let chineseHtml = line.zh;
-line.words.forEach(w => {
-  if (w.zh && chineseHtml.includes(w.zh)) {
-    chineseHtml = chineseHtml.replace(w.zh, `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`);
-  }
-});
+
+    let chineseHtml = line.zh;
+    line.words.forEach(w => {
+      const safeWord = w.zh.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(safeWord, 'g');
+      chineseHtml = chineseHtml.replace(regex, (match) => 
+        `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${match}</span>`
+      );
+    });
 
     const audioHtml = line.audio
       ? `<audio controls src="${line.audio}" style="margin-top:8px;width:100%;max-width:280px;"></audio>`
@@ -272,7 +275,6 @@ line.words.forEach(w => {
     `;
     dc.appendChild(lineDiv);
   });
-
   const fullText = l.dialogue.map(d => d.zh).join("");
   document.getElementById("playAllBtn").onclick = () => speak(fullText);
   document.getElementById("playSlowBtn").onclick = () => speak(fullText, 0.7);
