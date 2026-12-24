@@ -6,237 +6,85 @@
 <meta name="theme-color" content="#183d32">
 <meta name="google" content="notranslate">
 <title>CHINO REAL CON MIRAI | Learn Chinese</title>
-<meta name="description" content="Aprende chino real cada día con Mirai. Clases interactivas, lectura, pronunciación, vocabulario y gramática.">
-
 <style>
 :root {
-  --green:#183d32;
-  --green2:#285746;
-  --light:#f6f5ef;
-  --cream:#eeece1;
-  --gold:#bd9d65;
-  --ink:#26342e;
-  --muted:#788078;
-  --white:#fff;
-  --line:#e6e5dc;
+  --green:#183d32; --light:#f6f5ef; --gold:#bd9d65; --ink:#26342e;
+  --muted:#788078; --white:#fff; --line:#e6e5dc;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:var(--light);
-  color:var(--ink);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
-}
+body {margin:0;background:var(--light);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6;}
 button {font:inherit;cursor:pointer}
 a {color:inherit;text-decoration:none}
-.header {
-  background:var(--green);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
+.header {background:var(--green);color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .logo {font-family:Georgia,serif;letter-spacing:2px;font-size:19px}
 .logo small {display:block;color:#d4c49f;font:10px Arial;letter-spacing:4px}
 .nav {display:flex;align-items:center;gap:25px;font-size:13px}
 .nav a:hover {color:#dfc795}
-.lang {
-  border:1px solid #a9b8ad;
-  color:white;
-  background:transparent;
-  padding:7px 13px;
-  border-radius:20px;
-}
-.hero {
-  background:var(--green);
-  color:white;
-  padding:75px 8% 85px;
-  text-align:center;
-}
-.eyebrow {
-  color:#d5bd8e;
-  letter-spacing:4px;
-  font-size:11px;
-  text-transform:uppercase;
-}
-.hero h1 {
-  font:normal clamp(38px,6vw,65px) Georgia,serif;
-  line-height:1.15;
-  margin:20px 0;
-}
+.lang {border:1px solid #a9b8ad;color:white;background:transparent;padding:7px 13px;border-radius:20px;}
+.hero {background:var(--green);color:white;padding:75px 8% 85px;text-align:center;}
+.eyebrow {color:#d5bd8e;letter-spacing:4px;font-size:11px;text-transform:uppercase;}
+.hero h1 {font:normal clamp(38px,6vw,65px) Georgia,serif;line-height:1.15;margin:20px 0;}
 .hero p {color:#d7e0d9;font-size:15px}
 .hero .cn {font-size:23px;margin-top:27px}
 .gold-line {width:55px;height:2px;background:var(--gold);margin:25px auto}
-.primary {
-  background:var(--gold);
-  color:#183d32;
-  border:0;
-  border-radius:3px;
-  padding:13px 25px;
-  font-weight:bold;
-  margin-top:17px;
-}
-.primary:hover {background:#d4b77e}
+.primary {background:var(--gold);color:#183d32;border:0;border-radius:3px;padding:13px 25px;font-weight:bold;margin-top:17px;}
 .container {width:min(1100px,88%);margin:auto}
 .section {padding:65px 0}
-.section-title {
-  font:normal 32px Georgia,serif;
-  color:var(--green);
-  margin:5px 0 10px;
-}
+.section-title {font:normal 32px Georgia,serif;color:var(--green);margin:5px 0 10px;}
 .subtitle {color:var(--muted);font-size:14px}
-.levels {
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:12px;
-  margin-top:28px;
-}
-.level {
-  background:white;
-  border:1px solid var(--line);
-  padding:17px 5px;
-  border-radius:5px;
-  color:var(--green);
-  transition:.2s;
-}
+.levels {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:28px;}
+.level {background:white;border:1px solid var(--line);padding:17px 5px;border-radius:5px;color:var(--green);transition:.2s;}
 .level strong {display:block;font:24px Georgia,serif}
 .level small {font-size:10px;color:var(--muted)}
-.level.active,.level:hover {
-  background:var(--green);
-  color:white;
-}
+.level.active,.level:hover {background:var(--green);color:white;}
 .level.active small,.level:hover small {color:#d5bd8e}
-.lesson-card {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:7px;
-  padding:30px;
-  margin-top:28px;
-}
-.lesson-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.tag {
-  color:#8c754a;
-  background:#f3eee3;
-  padding:6px 12px;
-  font-size:11px;
-  letter-spacing:1px;
-}
+
+/* 课程切换列表 */
+.lesson-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px;margin-bottom:10px;}
+.lesson-item {background:white;border:1px solid var(--line);border-radius:5px;padding:14px 16px;cursor:pointer;transition:.2s;text-align:left;}
+.lesson-item:hover {border-color:var(--gold);}
+.lesson-item.active {background:var(--green);color:white;border-color:var(--green);}
+.lesson-item.active small {color:#d5bd8e;}
+.lesson-item strong {display:block;font-size:15px;}
+.lesson-item small {display:block;font-size:11px;color:var(--muted);margin-top:3px;}
+
+.lesson-card {background:white;border:1px solid var(--line);border-radius:7px;padding:30px;margin-top:20px;}
+.lesson-top {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;}
+.tag {color:#8c754a;background:#f3eee3;padding:6px 12px;font-size:11px;letter-spacing:1px;}
 .lesson-title {font:normal 29px Georgia,serif;color:var(--green);margin:18px 0 3px}
 .lesson-en {font-size:13px;color:var(--muted)}
-.progress {
-  height:5px;background:#ecebe4;border-radius:5px;margin:20px 0;
-}
+.progress {height:5px;background:#ecebe4;border-radius:5px;margin:20px 0;}
 .progress span {display:block;width:10%;height:100%;background:var(--gold)}
-.dialogue {
-  background:#faf9f5;
-  padding:22px;
-  border-radius:5px;
-  margin-top:20px;
-}
+.dialogue {background:#faf9f5;padding:22px;border-radius:5px;margin-top:20px;}
 .line {padding:15px 0;border-bottom:1px solid var(--line)}
 .line:last-child {border:0}
 .speaker {color:var(--gold);font-size:12px;font-weight:bold}
 .chinese {font-size:23px;color:var(--green);margin:6px 0}
 .pinyin {font-size:13px;color:#8a8b81}
 .translation {font-size:14px;color:#555;margin-top:5px}
-.word {
-  cursor:pointer;
-  border-bottom:2px dotted var(--gold);
-  padding-bottom:2px;
-}
+.word {cursor:pointer;border-bottom:2px dotted var(--gold);padding-bottom:2px;}
 .word:hover {background:#eee8d8}
 .audio-controls {display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.audio {
-  background:var(--green);
-  color:white;
-  border:0;
-  border-radius:4px;
-  padding:10px 15px;
-  font-size:13px;
-}
-.audio.secondary {
-  background:white;
-  color:var(--green);
-  border:1px solid var(--green);
-}
-.word-detail {
-  display:none;
-  background:#f0f3ed;
-  border-left:3px solid var(--gold);
-  padding:17px;
-  margin-top:18px;
-  border-radius:3px;
-}
+.audio {background:var(--green);color:white;border:0;border-radius:4px;padding:10px 15px;font-size:13px;}
+.audio.secondary {background:white;color:var(--green);border:1px solid var(--green);}
+.word-detail {display:none;background:#f0f3ed;border-left:3px solid var(--gold);padding:17px;margin-top:18px;border-radius:3px;}
 .word-detail.show {display:block}
 .word-detail h3 {margin:0;color:var(--green);font-size:24px}
 .word-detail p {margin:5px 0;font-size:13px}
-.learning-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
-  margin-top:25px;
-}
-.panel {
-  background:white;
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:5px;
-}
+.learning-grid {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px;}
+.panel {background:white;padding:25px;border:1px solid var(--line);border-radius:5px;}
 .panel h3 {font:normal 22px Georgia,serif;color:var(--green);margin-top:0}
-.grammar-example {
-  background:#f8f7f1;
-  padding:12px;
-  margin-top:12px;
-  border-radius:3px;
-}
+.grammar-example {background:#f8f7f1;padding:12px;margin-top:12px;border-radius:3px;}
 .grammar-example strong {color:var(--green)}
 .vocab-table {width:100%;border-collapse:collapse;font-size:13px}
 .vocab-table td {padding:11px 5px;border-bottom:1px solid var(--line)}
 .vocab-table td:first-child {font-size:19px;color:var(--green)}
 .vocab-table small {display:block;color:var(--muted)}
-.quiz-option {
-  display:block;
-  width:100%;
-  text-align:left;
-  background:#faf9f5;
-  border:1px solid var(--line);
-  padding:12px;
-  margin:9px 0;
-  border-radius:4px;
-}
+.quiz-option {display:block;width:100%;text-align:left;background:#faf9f5;border:1px solid var(--line);padding:12px;margin:9px 0;border-radius:4px;}
 .quiz-option:hover {border-color:var(--gold)}
 .quiz-result {font-size:14px;margin-top:12px;font-weight:bold}
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin-top:30px;
-}
-.feature {
-  background:white;
-  padding:22px 15px;
-  text-align:center;
-  border:1px solid var(--line);
-}
-.feature .symbol {font-size:25px;color:var(--gold)}
-.feature h4 {color:var(--green);margin:10px 0 5px}
-.feature p {font-size:12px;color:var(--muted)}
-.footer {
-  background:var(--green);
-  color:white;
-  text-align:center;
-  padding:38px 15px;
-}
+.footer {background:var(--green);color:white;text-align:center;padding:38px 15px;}
 .footer p {font-size:12px;color:#c5d0c8}
 @media(max-width:700px) {
   .header {padding:16px 5%;flex-wrap:wrap}
@@ -244,12 +92,8 @@ a {color:inherit;text-decoration:none}
   .hero {padding:55px 6%}
   .levels {grid-template-columns:repeat(3,1fr)}
   .learning-grid {grid-template-columns:1fr}
-  .feature-grid {grid-template-columns:repeat(2,1fr)}
   .lesson-card {padding:19px}
   .section {padding:45px 0}
-}
-@media(max-width:400px) {
-  .nav {width:100%;justify-content:space-between}
 }
 </style>
 </head>
@@ -257,10 +101,7 @@ a {color:inherit;text-decoration:none}
 <body>
 
 <header class="header">
-  <a href="#" class="logo">
-    CHINO REAL
-    <small>CON MIRAI</small>
-  </a>
+  <a href="#" class="logo">CHINO REAL<small>CON MIRAI</small></a>
   <nav class="nav">
     <a href="#courses" data-es="Cursos" data-en="Courses">Cursos</a>
     <a href="#lesson" data-es="Aprender" data-en="Learn">Aprender</a>
@@ -273,15 +114,9 @@ a {color:inherit;text-decoration:none}
   <div class="eyebrow">CHINESE LEARNING PLATFORM</div>
   <h1>CHINO REAL<br>CON MIRAI</h1>
   <div class="gold-line"></div>
-  <p data-es="Aprende chino de verdad, un día a la vez."
-     data-en="Learn real Chinese, one day at a time.">
-     Aprende chino de verdad, un día a la vez.
-  </p>
+  <p data-es="Aprende chino de verdad, un día a la vez." data-en="Learn real Chinese, one day at a time.">Aprende chino de verdad, un día a la vez.</p>
   <div class="cn">每天学习一点中文</div>
-  <button class="primary" onclick="document.getElementById('lesson').scrollIntoView()"
-    data-es="Comienza a aprender" data-en="Start learning">
-    Comienza a aprender
-  </button>
+  <button class="primary" onclick="document.getElementById('lesson').scrollIntoView()" data-es="Comienza a aprender" data-en="Start learning">Comienza a aprender</button>
 </section>
 
 <main class="container">
@@ -289,10 +124,6 @@ a {color:inherit;text-decoration:none}
 <section class="section" id="courses">
   <div class="eyebrow">YOUR CHINESE JOURNEY</div>
   <h2 class="section-title" data-es="Elige tu nivel" data-en="Choose your level">Elige tu nivel</h2>
-  <p class="subtitle" data-es="Aprende a tu propio ritmo, desde principiante hasta avanzado."
-     data-en="Learn at your own pace, from beginner to advanced.">
-     Aprende a tu propio ritmo, desde principiante hasta avanzado.
-  </p>
   <div class="levels">
     <button class="level active" onclick="selectLevel(this,'HSK1')"><strong>HSK1</strong><small>Principiante</small></button>
     <button class="level" onclick="selectLevel(this,'HSK2')"><strong>HSK2</strong><small>Elemental</small></button>
@@ -306,25 +137,22 @@ a {color:inherit;text-decoration:none}
 <section class="section" id="lesson">
   <div class="eyebrow">YOUR DAILY CHINESE LESSON</div>
   <h2 class="section-title" data-es="La lección de hoy" data-en="Today's lesson">La lección de hoy</h2>
-  <p class="subtitle" data-es="Lee, escucha, comprende y practica."
-     data-en="Read, listen, understand and practise.">
-     Lee, escucha, comprende y practica.
-  </p>
+  <p class="subtitle" data-es="Selecciona una lección y practica." data-en="Select a lesson and practise.">Selecciona una lección y practica.</p>
+
+  <div class="lesson-list" id="lessonList"></div>
 
   <div class="lesson-card">
     <div class="lesson-top">
       <span class="tag" id="levelTag">HSK1 · PRINCIPIANTE</span>
       <span class="subtitle" id="dayTag">DAY 01 / 30</span>
     </div>
-
-    <h2 class="lesson-title" id="lessonTitleZh">在中国餐厅点餐</h2>
-    <div class="lesson-en" id="lessonTitleEs">Pedir comida en un restaurante chino</div>
+    <h2 class="lesson-title" id="lessonTitleZh"></h2>
+    <div class="lesson-en" id="lessonTitleEs"></div>
     <div class="progress"><span></span></div>
 
     <div class="dialogue">
       <div class="eyebrow">01 · READING & LISTENING</div>
       <h3 data-es="Lee y escucha el diálogo" data-en="Read and listen to the dialogue">Lee y escucha el diálogo</h3>
-
       <div id="dialogueContainer"></div>
 
       <div class="audio-controls">
@@ -333,17 +161,13 @@ a {color:inherit;text-decoration:none}
         <button class="audio secondary" onclick="stopSpeech()">■ <span data-es="Detener" data-en="Stop">Detener</span></button>
       </div>
 
-      <div class="word-detail" id="wordDetail" aria-live="polite">
+      <div class="word-detail" id="wordDetail">
         <h3 id="wordChinese"></h3>
         <p id="wordPinyin"></p>
         <p><strong>English:</strong> <span id="wordEnglish"></span></p>
         <p><strong>Español:</strong> <span id="wordSpanish"></span></p>
         <button class="audio secondary" onclick="speak(document.getElementById('wordChinese').textContent)">🔊 Pronunciation</button>
       </div>
-      <p class="subtitle" data-es="Consejo: haz clic en cualquier palabra china para descubrir su significado."
-         data-en="Tip: click any Chinese word to discover its meaning.">
-         Consejo: haz clic en cualquier palabra china para descubrir su significado.
-      </p>
     </div>
   </div>
 </section>
@@ -351,15 +175,13 @@ a {color:inherit;text-decoration:none}
 <section class="section">
   <div class="eyebrow">UNDERSTAND CHINESE</div>
   <h2 class="section-title" data-es="Aprende y comprende" data-en="Learn and understand">Aprende y comprende</h2>
-
   <div class="learning-grid">
     <div class="panel">
       <h3>02 · Grammar / Gramática</h3>
-      <h4 id="grammarTitle">想 + Verbo</h4>
+      <h4 id="grammarTitle"></h4>
       <p id="grammarExplanation"></p>
       <div id="grammarExamples"></div>
     </div>
-
     <div class="panel" id="vocabulary">
       <h3>03 · Vocabulary / Vocabulario</h3>
       <table class="vocab-table" id="vocabTable"></table>
@@ -371,20 +193,9 @@ a {color:inherit;text-decoration:none}
   <div class="eyebrow">PRACTICE YOUR CHINESE</div>
   <h2 class="section-title" data-es="Comprueba lo que has aprendido" data-en="Test what you've learned">Comprueba lo que has aprendido</h2>
   <div class="panel">
-    <h3 id="quizQuestion">¿Qué significa 想 (xiǎng)?</h3>
+    <h3 id="quizQuestion"></h3>
     <div id="quizOptions"></div>
-    <div class="quiz-result" id="quizResult" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="eyebrow">LEARN EVERY DAY</div>
-  <h2 class="section-title" data-es="Una nueva forma de aprender chino" data-en="A new way to learn Chinese">Una nueva forma de aprender chino</h2>
-  <div class="feature-grid">
-    <div class="feature"><div class="symbol">文</div><h4>Reading</h4><p data-es="Textos de la vida real." data-en="Real-life Chinese texts.">Textos de la vida real.</p></div>
-    <div class="feature"><div class="symbol">♫</div><h4>Listening</h4><p data-es="Escucha y mejora tu pronunciación." data-en="Listen and improve pronunciation.">Escucha y mejora tu pronunciación.</p></div>
-    <div class="feature"><div class="symbol">字</div><h4>Vocabulary</h4><p data-es="Descubre cada palabra." data-en="Discover every word.">Descubre cada palabra.</p></div>
-    <div class="feature"><div class="symbol">学</div><h4>Grammar</h4><p data-es="Comprende la estructura del chino." data-en="Understand Chinese structures.">Comprende la estructura del chino.</p></div>
+    <div class="quiz-result" id="quizResult"></div>
   </div>
 </section>
 
@@ -404,20 +215,35 @@ let currentLesson = lessonsData[0];
 function toggleLanguage() {
   currentLanguage = currentLanguage === "es" ? "en" : "es";
   document.documentElement.lang = currentLanguage;
-
   document.querySelectorAll("[data-es][data-en]").forEach(el => {
     const val = el.getAttribute("data-" + currentLanguage);
     if (val !== null && val !== "") el.textContent = val;
   });
-
+  renderLessonList();
   renderLesson();
+}
+
+function renderLessonList() {
+  const list = document.getElementById("lessonList");
+  list.innerHTML = "";
+  lessonsData.forEach(l => {
+    const div = document.createElement("div");
+    div.className = "lesson-item" + (l === currentLesson ? " active" : "");
+    div.innerHTML = `<strong>${l.titleZh}</strong><small>${l.level} · ${l.day} · ${currentLanguage === "es" ? l.titleEs : l.titleEn}</small>`;
+    div.onclick = () => {
+      currentLesson = l;
+      renderLessonList();
+      renderLesson();
+      document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+    };
+    list.appendChild(div);
+  });
 }
 
 function renderLesson() {
   const l = currentLesson;
   document.getElementById("dayTag").textContent = l.day;
-  const levelLabel = currentLanguage === "es" ? "PRINCIPIANTE" : "BEGINNER";
-  document.getElementById("levelTag").textContent = l.level + " · " + levelLabel;
+  document.getElementById("levelTag").textContent = l.level + " · " + (currentLanguage === "es" ? "PRINCIPIANTE" : "BEGINNER");
   document.getElementById("lessonTitleZh").textContent = l.titleZh;
   document.getElementById("lessonTitleEs").textContent = currentLanguage === "es" ? l.titleEs : l.titleEn;
 
@@ -426,12 +252,10 @@ function renderLesson() {
   l.dialogue.forEach(line => {
     const lineDiv = document.createElement("div");
     lineDiv.className = "line";
-
     let chineseHtml = "";
     line.words.forEach(w => {
       chineseHtml += `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`;
     });
-
     lineDiv.innerHTML = `
       <div class="speaker">${line.speaker}</div>
       <div class="chinese">${chineseHtml}</div>
@@ -447,18 +271,11 @@ function renderLesson() {
   document.getElementById("playSlowBtn").onclick = () => speak(fullText, 0.7);
 
   document.getElementById("grammarTitle").textContent = l.grammar.title;
-  document.getElementById("grammarExplanation").textContent =
-    currentLanguage === "es" ? l.grammar.explanationEs : l.grammar.explanationEn;
-
+  document.getElementById("grammarExplanation").textContent = currentLanguage === "es" ? l.grammar.explanationEs : l.grammar.explanationEn;
   const ge = document.getElementById("grammarExamples");
   ge.innerHTML = "";
   l.grammar.examples.forEach(ex => {
-    ge.innerHTML += `
-      <div class="grammar-example">
-        <strong>${ex.zh}</strong>
-        <div class="pinyin">${ex.pinyin}</div>
-        <small>${currentLanguage === "es" ? ex.es : ex.en}</small>
-      </div>`;
+    ge.innerHTML += `<div class="grammar-example"><strong>${ex.zh}</strong><div class="pinyin">${ex.pinyin}</div><small>${currentLanguage === "es" ? ex.es : ex.en}</small></div>`;
   });
 
   const vt = document.getElementById("vocabTable");
@@ -467,9 +284,7 @@ function renderLesson() {
     vt.innerHTML += `<tr><td>${v.zh} <small>${v.pinyin}</small></td><td>${currentLanguage === "es" ? v.es : v.en}</td></tr>`;
   });
 
-  document.getElementById("quizQuestion").textContent =
-    currentLanguage === "es" ? l.quiz.questionEs : l.quiz.questionEn;
-
+  document.getElementById("quizQuestion").textContent = currentLanguage === "es" ? l.quiz.questionEs : l.quiz.questionEn;
   const qo = document.getElementById("quizOptions");
   qo.innerHTML = "";
   l.quiz.options.forEach(opt => {
@@ -479,7 +294,6 @@ function renderLesson() {
     btn.onclick = () => checkAnswer(btn, opt.correct);
     qo.appendChild(btn);
   });
-
   document.getElementById("quizResult").textContent = "";
 }
 
@@ -493,41 +307,34 @@ function showWord(chinese,pinyin,english,spanish) {
 }
 
 function speak(text,rate=0.9) {
-  if (!("speechSynthesis" in window)) {
-    alert("Tu navegador no admite la reproducción de voz.");
-    return;
-  }
+  if (!("speechSynthesis" in window)) return alert("Este navegador no admite voz.");
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "zh-CN";
-  utterance.rate = rate;
-  const voices = window.speechSynthesis.getVoices();
-  const chineseVoice = voices.find(v => v.lang.toLowerCase().startsWith("zh"));
-  if(chineseVoice) utterance.voice = chineseVoice;
-  window.speechSynthesis.speak(utterance);
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-CN"; u.rate = rate;
+  const v = window.speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith("zh"));
+  if(v) u.voice = v;
+  window.speechSynthesis.speak(u);
 }
-
-function stopSpeech() {
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-}
+function stopSpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 
 function checkAnswer(button,correct) {
-  const result = document.getElementById("quizResult");
+  const r = document.getElementById("quizResult");
   const l = currentLesson;
-  if(correct) {
-    result.textContent = currentLanguage === "es" ? l.quiz.resultCorrectEs : l.quiz.resultCorrectEn;
-    result.style.color = "#285746";
-  } else {
-    result.textContent = currentLanguage === "es" ? l.quiz.resultWrongEs : l.quiz.resultWrongEn;
-    result.style.color = "#a45b48";
-  }
+  if(correct) { r.textContent = currentLanguage === "es" ? l.quiz.resultCorrectEs : l.quiz.resultCorrectEn; r.style.color = "#285746"; }
+  else { r.textContent = currentLanguage === "es" ? l.quiz.resultWrongEs : l.quiz.resultWrongEn; r.style.color = "#a45b48"; }
 }
 
 function selectLevel(button,level) {
   document.querySelectorAll(".level").forEach(el => el.classList.remove("active"));
   button.classList.add("active");
-  document.getElementById("levelTag").textContent =
-    level + " · " + (currentLanguage === "es" ? "NIVEL SELECCIONADO" : "SELECTED LEVEL");
+  const filtered = lessonsData.filter(l => l.level === level);
+  if (filtered.length > 0) {
+    currentLesson = filtered[0];
+    renderLessonList();
+    renderLesson();
+  } else {
+    alert(currentLanguage === "es" ? "Aún no hay lecciones para este nivel." : "No lessons available yet.");
+  }
   document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
 }
 
@@ -536,8 +343,8 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
+renderLessonList();
 renderLesson();
 </script>
-
 </body>
 </html>
