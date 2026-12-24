@@ -936,4 +936,478 @@ const lessonsData = [
       resultWrongEn: "Try again."
     }
   }
+    {
+    id: "hsk1_11",
+    level: "HSK1",
+    day: "CLASE 11",
+    titleZh: "在医院",
+    titleEs: "En el hospital",
+    titleEn: "At the hospital",
+    dialogue: [
+      {
+        speaker: "安娜",
+        zh: "医生，我头疼。",
+        pinyin: "Yīshēng, wǒ tóuténg.",
+        es: "Doctor, me duele la cabeza.",
+        en: "Doctor, I have a headache.",
+        words: [
+          { zh: "医生", pinyin: "yīshēng", en: "doctor", es: "médico" },
+          { zh: "头疼", pinyin: "tóuténg", en: "headache", es: "dolor de cabeza" }
+        ]
+      },
+      {
+        speaker: "医生",
+        zh: "你发烧吗？",
+        pinyin: "Nǐ fāshāo ma?",
+        es: "¿Tienes fiebre?",
+        en: "Do you have a fever?",
+        words: [
+          { zh: "发烧", pinyin: "fāshāo", en: "to have a fever", es: "tener fiebre" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "不发烧。我有点儿冷。",
+        pinyin: "Bù fāshāo. Wǒ yǒudiǎnr lěng.",
+        es: "No tengo fiebre. Tengo un poco de frío.",
+        en: "No fever. I feel a little cold.",
+        words: [
+          { zh: "有点儿", pinyin: "yǒudiǎnr", en: "a little", es: "un poco" },
+          { zh: "冷", pinyin: "lěng", en: "cold", es: "frío" }
+        ]
+      },
+      {
+        speaker: "医生",
+        zh: "你要多喝水，多休息。",
+        pinyin: "Nǐ yào duō hē shuǐ, duō xiūxi.",
+        es: "Debes beber más agua y descansar más.",
+        en: "You should drink more water and rest more.",
+        words: [
+          { zh: "多", pinyin: "duō", en: "more", es: "más" },
+          { zh: "水", pinyin: "shuǐ", en: "water", es: "agua" },
+          { zh: "休息", pinyin: "xiūxi", en: "to rest", es: "descansar" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "谢谢医生。",
+        pinyin: "Xièxie yīshēng.",
+        es: "Gracias, doctor.",
+        en: "Thank you, doctor.",
+        words: [
+          { zh: "谢谢", pinyin: "xièxie", en: "thank you", es: "gracias" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "有点儿 / 有一点儿与“多 + 动词”",
+      explanationEs: "有点儿 (yǒudiǎnr) significa 'un poco' y suele expresar algo negativo o no deseado. 多 + 动词 indica 'hacer más'. 要 (yào) puede significar 'deber' en consejos médicos.",
+      explanationEn: "有点儿 (yǒudiǎnr) means 'a little' and often expresses something negative. 多 + verb means 'do more'. 要 (yào) can mean 'should' in medical advice.",
+      examples: [
+        { zh: "我有点儿累。", pinyin: "Wǒ yǒudiǎnr lèi.", es: "Estoy un poco cansado.", en: "I am a little tired." },
+        { zh: "你要多喝水。", pinyin: "Nǐ yào duō hē shuǐ.", es: "Debes beber más agua.", en: "You should drink more water." },
+        { zh: "多休息。", pinyin: "Duō xiūxi.", es: "Descansa más.", en: "Rest more." }
+      ]
+    },
+    vocabulary: [
+      { zh: "医院", pinyin: "yīyuàn", es: "hospital", en: "hospital" },
+      { zh: "医生", pinyin: "yīshēng", es: "médico", en: "doctor" },
+      { zh: "头疼", pinyin: "tóuténg", es: "dolor de cabeza", en: "headache" },
+      { zh: "发烧", pinyin: "fāshāo", es: "tener fiebre", en: "to have a fever" },
+      { zh: "有点儿", pinyin: "yǒudiǎnr", es: "un poco", en: "a little" },
+      { zh: "多", pinyin: "duō", es: "más", en: "more" },
+      { zh: "水", pinyin: "shuǐ", es: "agua", en: "water" },
+      { zh: "休息", pinyin: "xiūxi", es: "descansar", en: "to rest" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 有点儿 (yǒudiǎnr)?",
+      questionEn: "What does 有点儿 (yǒudiǎnr) mean?",
+      options: [
+        { es: "A. Mucho", en: "A. A lot", correct: false },
+        { es: "B. Un poco", en: "B. A little", correct: true },
+        { es: "C. Nada", en: "C. Nothing", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 有点儿 significa un poco.",
+      resultCorrectEn: "Correct! 有点儿 means a little.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  },
+  {
+    id: "hsk1_12",
+    level: "HSK1",
+    day: "CLASE 12",
+    titleZh: "问路",
+    titleEs: "Preguntar el camino",
+    titleEn: "Asking for directions",
+    dialogue: [
+      {
+        speaker: "安娜",
+        zh: "请问，商店在哪儿？",
+        pinyin: "Qǐngwèn, shāngdiàn zài nǎr?",
+        es: "Disculpe, ¿dónde está la tienda?",
+        en: "Excuse me, where is the store?",
+        words: [
+          { zh: "请问", pinyin: "qǐngwèn", en: "excuse me", es: "disculpe" },
+          { zh: "商店", pinyin: "shāngdiàn", en: "store", es: "tienda" },
+          { zh: "在", pinyin: "zài", en: "be at", es: "estar" },
+          { zh: "哪儿", pinyin: "nǎr", en: "where", es: "dónde" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "商店在前面。",
+        pinyin: "Shāngdiàn zài qiánmiàn.",
+        es: "La tienda está delante.",
+        en: "The store is ahead.",
+        words: [
+          { zh: "前面", pinyin: "qiánmiàn", en: "ahead / in front", es: "delante" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "离这儿远吗？",
+        pinyin: "Lí zhèr yuǎn ma?",
+        es: "¿Está lejos de aquí?",
+        en: "Is it far from here?",
+        words: [
+          { zh: "离", pinyin: "lí", en: "from", es: "de / desde" },
+          { zh: "这儿", pinyin: "zhèr", en: "here", es: "aquí" },
+          { zh: "远", pinyin: "yuǎn", en: "far", es: "lejos" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "不远，走五分钟。",
+        pinyin: "Bù yuǎn, zǒu wǔ fēnzhōng.",
+        es: "No está lejos, se camina cinco minutos.",
+        en: "Not far, it's a five-minute walk.",
+        words: [
+          { zh: "走", pinyin: "zǒu", en: "walk", es: "caminar" },
+          { zh: "分钟", pinyin: "fēnzhōng", en: "minute", es: "minuto" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "方位词：前面 / 后面 / 离",
+      explanationEs: "前面 (qiánmiàn) = delante; 后面 (hòumiàn) = detrás. 离 (lí) se usa para distancia: 离这儿远吗？= ¿está lejos de aquí?",
+      explanationEn: "前面 (qiánmiàn) = in front; 后面 (hòumiàn) = behind. 离 (lí) expresses distance: 离这儿远吗？= is it far from here?",
+      examples: [
+        { zh: "商店在前面。", pinyin: "Shāngdiàn zài qiánmiàn.", es: "La tienda está delante.", en: "The store is ahead." },
+        { zh: "银行在后面。", pinyin: "Yínháng zài hòumiàn.", es: "El banco está detrás.", en: "The bank is behind." },
+        { zh: "离这儿远吗？", pinyin: "Lí zhèr yuǎn ma?", es: "¿Está lejos de aquí?", en: "Is it far from here?" }
+      ]
+    },
+    vocabulary: [
+      { zh: "商店", pinyin: "shāngdiàn", es: "tienda", en: "store" },
+      { zh: "前面", pinyin: "qiánmiàn", es: "delante", en: "in front" },
+      { zh: "后面", pinyin: "hòumiàn", es: "detrás", en: "behind" },
+      { zh: "离", pinyin: "lí", es: "desde / de", en: "from" },
+      { zh: "这儿", pinyin: "zhèr", es: "aquí", en: "here" },
+      { zh: "远", pinyin: "yuǎn", es: "lejos", en: "far" },
+      { zh: "走", pinyin: "zǒu", es: "caminar", en: "walk" },
+      { zh: "分钟", pinyin: "fēnzhōng", es: "minuto", en: "minute" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 前面 (qiánmiàn)?",
+      questionEn: "What does 前面 (qiánmiàn) mean?",
+      options: [
+        { es: "A. Detrás", en: "A. Behind", correct: false },
+        { es: "B. Delante", en: "B. In front", correct: true },
+        { es: "C. Lejos", en: "C. Far", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 前面 significa delante.",
+      resultCorrectEn: "Correct! 前面 means in front.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  },
+  {
+    id: "hsk1_13",
+    level: "HSK1",
+    day: "CLASE 13",
+    titleZh: "打电话",
+    titleEs: "Hacer una llamada",
+    titleEn: "Making a phone call",
+    dialogue: [
+      {
+        speaker: "安娜",
+        zh: "喂，小明，你在哪儿？",
+        pinyin: "Wèi, Xiǎomíng, nǐ zài nǎr?",
+        es: "¿Diga? Xiaoming, ¿dónde estás?",
+        en: "Hello? Xiaoming, where are you?",
+        words: [
+          { zh: "喂", pinyin: "wèi", en: "hello (phone)", es: "¿diga?" },
+          { zh: "在", pinyin: "zài", en: "be at", es: "estar" },
+          { zh: "哪儿", pinyin: "nǎr", en: "where", es: "dónde" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "我在学校。你呢？",
+        pinyin: "Wǒ zài xuéxiào. Nǐ ne?",
+        es: "Estoy en la escuela. ¿Y tú?",
+        en: "I am at school. And you?",
+        words: [
+          { zh: "学校", pinyin: "xuéxiào", en: "school", es: "escuela" },
+          { zh: "呢", pinyin: "ne", en: "and you?", es: "¿y tú?" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "我在家。你下午有时间吗？",
+        pinyin: "Wǒ zài jiā. Nǐ xiàwǔ yǒu shíjiān ma?",
+        es: "Estoy en casa. ¿Tienes tiempo por la tarde?",
+        en: "I am at home. Do you have time in the afternoon?",
+        words: [
+          { zh: "家", pinyin: "jiā", en: "home", es: "casa" },
+          { zh: "下午", pinyin: "xiàwǔ", en: "afternoon", es: "tarde" },
+          { zh: "时间", pinyin: "shíjiān", en: "time", es: "tiempo" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "有。我们几点见？",
+        pinyin: "Yǒu. Wǒmen jǐ diǎn jiàn?",
+        es: "Sí. ¿A qué hora nos vemos?",
+        en: "Yes. What time shall we meet?",
+        words: [
+          { zh: "见", pinyin: "jiàn", en: "meet", es: "verse" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "下午三点，在学校门口。",
+        pinyin: "Xiàwǔ sān diǎn, zài xuéxiào ménkǒu.",
+        es: "A las tres de la tarde, en la entrada de la escuela.",
+        en: "At three in the afternoon, at the school entrance.",
+        words: [
+          { zh: "门口", pinyin: "ménkǒu", en: "entrance", es: "entrada" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "在 + 地点与时间表达",
+      explanationEs: "在 (zài) indica lugar: 我在家 = Estoy en casa. 时间 (shíjiān) = tiempo. Para citas se puede decir 几点见？= ¿a qué hora nos vemos?",
+      explanationEn: "在 (zài) indicates place: 我在家 = I am at home. 时间 (shíjiān) = time. For appointments, use 几点见？= what time shall we meet?",
+      examples: [
+        { zh: "我在学校。", pinyin: "Wǒ zài xuéxiào.", es: "Estoy en la escuela.", en: "I am at school." },
+        { zh: "你下午有时间吗？", pinyin: "Nǐ xiàwǔ yǒu shíjiān ma?", es: "¿Tienes tiempo por la tarde?", en: "Do you have time in the afternoon?" },
+        { zh: "我们三点见。", pinyin: "Wǒmen sān diǎn jiàn.", es: "Nos vemos a las tres.", en: "We meet at three." }
+      ]
+    },
+    vocabulary: [
+      { zh: "喂", pinyin: "wèi", es: "¿diga?", en: "hello (phone)" },
+      { zh: "家", pinyin: "jiā", es: "casa", en: "home" },
+      { zh: "下午", pinyin: "xiàwǔ", es: "tarde", en: "afternoon" },
+      { zh: "时间", pinyin: "shíjiān", es: "tiempo", en: "time" },
+      { zh: "见", pinyin: "jiàn", es: "verse", en: "meet" },
+      { zh: "门口", pinyin: "ménkǒu", es: "entrada", en: "entrance" },
+      { zh: "打电话", pinyin: "dǎ diànhuà", es: "llamar por teléfono", en: "make a phone call" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 时间 (shíjiān)?",
+      questionEn: "What does 时间 (shíjiān) mean?",
+      options: [
+        { es: "A. Tiempo", en: "A. Time", correct: true },
+        { es: "B. Lugar", en: "B. Place", correct: false },
+        { es: "C. Teléfono", en: "C. Telephone", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 时间 significa tiempo.",
+      resultCorrectEn: "Correct! 时间 means time.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  },
+  {
+    id: "hsk1_14",
+    level: "HSK1",
+    day: "CLASE 14",
+    titleZh: "今天星期几",
+    titleEs: "¿Qué día es hoy?",
+    titleEn: "What day is it today?",
+    dialogue: [
+      {
+        speaker: "安娜",
+        zh: "小明，今天星期几？",
+        pinyin: "Xiǎomíng, jīntiān xīngqī jǐ?",
+        es: "Xiaoming, ¿qué día es hoy?",
+        en: "Xiaoming, what day is it today?",
+        words: [
+          { zh: "今天", pinyin: "jīntiān", en: "today", es: "hoy" },
+          { zh: "星期", pinyin: "xīngqī", en: "week", es: "semana" },
+          { zh: "几", pinyin: "jǐ", en: "which / how many", es: "qué / cuántos" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "今天星期四。",
+        pinyin: "Jīntiān xīngqīsì.",
+        es: "Hoy es jueves.",
+        en: "Today is Thursday.",
+        words: [
+          { zh: "星期四", pinyin: "xīngqīsì", en: "Thursday", es: "jueves" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "明天星期六，你去哪儿？",
+        pinyin: "Míngtiān xīngqīliù, nǐ qù nǎr?",
+        es: "Mañana es sábado, ¿adónde vas?",
+        en: "Tomorrow is Saturday, where are you going?",
+        words: [
+          { zh: "明天", pinyin: "míngtiān", en: "tomorrow", es: "mañana" },
+          { zh: "星期六", pinyin: "xīngqīliù", en: "Saturday", es: "sábado" },
+          { zh: "去", pinyin: "qù", en: "go", es: "ir" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "我去看电影。你呢？",
+        pinyin: "Wǒ qù kàn diànyǐng. Nǐ ne?",
+        es: "Voy a ver una película. ¿Y tú?",
+        en: "I am going to watch a movie. And you?",
+        words: [
+          { zh: "看电影", pinyin: "kàn diànyǐng", en: "watch a movie", es: "ver una película" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "我去买东西。",
+        pinyin: "Wǒ qù mǎi dōngxi.",
+        es: "Voy a comprar cosas.",
+        en: "I am going shopping.",
+        words: [
+          { zh: "买东西", pinyin: "mǎi dōngxi", en: "go shopping", es: "comprar cosas" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "星期表达与“去 + 动词”",
+      explanationEs: "星期 (xīngqī) + número forma los días de la semana: 星期一 = lunes. 去 (qù) + verbo indica intención de ir a hacer algo: 我去看电影 = Voy a ver una película.",
+      explanationEn: "星期 (xīngqī) + number forms days of the week: 星期一 = Monday. 去 (qù) + verb indicates going to do something: 我去看电影 = I am going to watch a movie.",
+      examples: [
+        { zh: "今天星期几？", pinyin: "Jīntiān xīngqī jǐ?", es: "¿Qué día es hoy?", en: "What day is it today?" },
+        { zh: "明天星期五。", pinyin: "Míngtiān xīngqīwǔ.", es: "Mañana es viernes.", en: "Tomorrow is Friday." },
+        { zh: "我去买东西。", pinyin: "Wǒ qù mǎi dōngxi.", es: "Voy a comprar cosas.", en: "I am going shopping." }
+      ]
+    },
+    vocabulary: [
+      { zh: "星期", pinyin: "xīngqī", es: "semana", en: "week" },
+      { zh: "星期四", pinyin: "xīngqīsì", es: "jueves", en: "Thursday" },
+      { zh: "星期六", pinyin: "xīngqīliù", es: "sábado", en: "Saturday" },
+      { zh: "看电影", pinyin: "kàn diànyǐng", es: "ver una película", en: "watch a movie" },
+      { zh: "买东西", pinyin: "mǎi dōngxi", es: "comprar cosas", en: "go shopping" },
+      { zh: "明天", pinyin: "míngtiān", es: "mañana", en: "tomorrow" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 星期六 (xīngqīliù)?",
+      questionEn: "What does 星期六 (xīngqīliù) mean?",
+      options: [
+        { es: "A. Viernes", en: "A. Friday", correct: false },
+        { es: "B. Sábado", en: "B. Saturday", correct: true },
+        { es: "C. Domingo", en: "C. Sunday", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 星期六 significa sábado.",
+      resultCorrectEn: "Correct! 星期六 means Saturday.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  },
+  {
+    id: "hsk1_15",
+    level: "HSK1",
+    day: "CLASE 15",
+    titleZh: "我的爱好",
+    titleEs: "Mis aficiones",
+    titleEn: "My hobbies",
+    dialogue: [
+      {
+        speaker: "李小明",
+        zh: "安娜，你喜欢做什么？",
+        pinyin: "Ānnà, nǐ xǐhuan zuò shénme?",
+        es: "Anna, ¿qué te gusta hacer?",
+        en: "Anna, what do you like to do?",
+        words: [
+          { zh: "喜欢", pinyin: "xǐhuan", en: "like", es: "gustar" },
+          { zh: "做", pinyin: "zuò", en: "do", es: "hacer" },
+          { zh: "什么", pinyin: "shénme", en: "what", es: "qué" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "我喜欢看书、听音乐。你呢？",
+        pinyin: "Wǒ xǐhuan kàn shū, tīng yīnyuè. Nǐ ne?",
+        es: "Me gusta leer y escuchar música. ¿Y tú?",
+        en: "I like reading and listening to music. And you?",
+        words: [
+          { zh: "看书", pinyin: "kàn shū", en: "read books", es: "leer" },
+          { zh: "听", pinyin: "tīng", en: "listen", es: "escuchar" },
+          { zh: "音乐", pinyin: "yīnyuè", en: "music", es: "música" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "我喜欢看电影和做运动。",
+        pinyin: "Wǒ xǐhuan kàn diànyǐng hé zuò yùndòng.",
+        es: "Me gusta ver películas y hacer deporte.",
+        en: "I like watching movies and doing sports.",
+        words: [
+          { zh: "做运动", pinyin: "zuò yùndòng", en: "do sports", es: "hacer deporte" }
+        ]
+      },
+      {
+        speaker: "安娜",
+        zh: "你喜欢什么运动？",
+        pinyin: "Nǐ xǐhuan shénme yùndòng?",
+        es: "¿Qué deporte te gusta?",
+        en: "What sport do you like?",
+        words: [
+          { zh: "运动", pinyin: "yùndòng", en: "sport", es: "deporte" }
+        ]
+      },
+      {
+        speaker: "李小明",
+        zh: "我喜欢打篮球。",
+        pinyin: "Wǒ xǐhuan dǎ lánqiú.",
+        es: "Me gusta jugar al baloncesto.",
+        en: "I like playing basketball.",
+        words: [
+          { zh: "打篮球", pinyin: "dǎ lánqiú", en: "play basketball", es: "jugar al baloncesto" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "喜欢 + 动词与爱好表达",
+      explanationEs: "喜欢 (xǐhuan) significa 'gustar' y va antes del verbo: 我喜欢看书 = Me gusta leer. Para deportes se usa 打 (dǎ) + deporte: 打篮球 = jugar al baloncesto.",
+      explanationEn: "喜欢 (xǐhuan) means 'to like' and comes before the verb: 我喜欢看书 = I like reading. For sports, use 打 (dǎ) + sport: 打篮球 = play basketball.",
+      examples: [
+        { zh: "我喜欢听音乐。", pinyin: "Wǒ xǐhuan tīng yīnyuè.", es: "Me gusta escuchar música.", en: "I like listening to music." },
+        { zh: "你喜欢什么运动？", pinyin: "Nǐ xǐhuan shénme yùndòng?", es: "¿Qué deporte te gusta?", en: "What sport do you like?" },
+        { zh: "我喜欢打篮球。", pinyin: "Wǒ xǐhuan dǎ lánqiú.", es: "Me gusta jugar al baloncesto.", en: "I like playing basketball." }
+      ]
+    },
+    vocabulary: [
+      { zh: "喜欢", pinyin: "xǐhuan", es: "gustar", en: "like" },
+      { zh: "看书", pinyin: "kàn shū", es: "leer", en: "read books" },
+      { zh: "听音乐", pinyin: "tīng yīnyuè", es: "escuchar música", en: "listen to music" },
+      { zh: "电影", pinyin: "diànyǐng", es: "película", en: "movie" },
+      { zh: "做运动", pinyin: "zuò yùndòng", es: "hacer deporte", en: "do sports" },
+      { zh: "运动", pinyin: "yùndòng", es: "deporte", en: "sport" },
+      { zh: "打篮球", pinyin: "dǎ lánqiú", es: "jugar al baloncesto", en: "play basketball" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 喜欢 (xǐhuan)?",
+      questionEn: "What does 喜欢 (xǐhuan) mean?",
+      options: [
+        { es: "A. Gustar", en: "A. To like", correct: true },
+        { es: "B. Hacer", en: "B. To do", correct: false },
+        { es: "C. Escuchar", en: "C. To listen", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 喜欢 significa gustar.",
+      resultCorrectEn: "Correct! 喜欢 means to like.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  }
 ];
