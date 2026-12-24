@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程编辑器 - CHINO REAL CON MIRAI</title>
+<style>
+  body {font-family:Arial,sans-serif;background:#f6f5ef;color:#26342e;margin:0;padding:20px;}
+  h1 {color:#183d32;}
+  .card {background:#fff;border:1px solid #e6e5dc;border-radius:6px;padding:20px;margin-bottom:20px;}
+  label {display:block;margin-top:10px;font-weight:bold;font-size:13px;}
+  input,textarea {width:100%;padding:8px;margin-top:4px;border:1px solid #ccc;border-radius:4px;font-size:13px;box-sizing:border-box;}
+  textarea {min-height:60px;}
+  button {background:#183d32;color:#fff;border:0;padding:10px 16px;border-radius:4px;cursor:pointer;margin:8px 8px 0 0;font-size:13px;}
+  button:hover {background:#285746;}
+  button.gold {background:#bd9d65;color:#183d32;}
+  .row {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .course-item {border:1px solid #ddd;padding:10px;margin-top:10px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+  .course-item button {padding:4px 10px;font-size:12px;margin:0;}
+</style>
+</head>
+<body>
+
+<h1>课程编辑器 · CHINO REAL CON MIRAI</h1>
+<p>直接修改下面已有课程内容，或添加新课程。改完后点最下方“下载 lessons.js”，再上传覆盖 GitHub 里的旧文件即可。</p>
+
+<div class="card">
+  <h3>1. 当前课程列表</h3>
+  <div id="courseList"></div>
+  <button class="gold" onclick="addNewCourse()">+ 添加新课程</button>
+</div>
+
+<div class="card">
+  <h3>2. 编辑当前课程</h3>
+  <div class="row">
+    <div><label>课程 ID</label><input id="id"></div>
+    <div><label>级别 (HSK1-HSK6)</label><input id="level"></div>
+  </div>
+  <div class="row">
+    <div><label>天数显示</label><input id="day"></div>
+    <div><label>中文标题</label><input id="titleZh"></div>
+  </div>
+  <div class="row">
+    <div><label>西班牙语标题</label><input id="titleEs"></div>
+    <div><label>英语标题</label><input id="titleEn"></div>
+  </div>
+
+  <label>课文对话（每行一句，格式：说话人|中文句子|拼音|西语|英语）</label>
+  <textarea id="dialogue" style="min-height:150px;"></textarea>
+
+  <label>语法标题</label>
+  <input id="grammarTitle">
+  <label>语法解释（西语）</label>
+  <textarea id="grammarEs"></textarea>
+  <label>语法解释（英语）</label>
+  <textarea id="grammarEn"></textarea>
+
+  <label>语法例句（每行一句，格式：中文|拼音|西语|英语）</label>
+  <textarea id="grammarExamples"></textarea>
+
+  <label>生词（每行一个，格式：中文|拼音|西语|英语）</label>
+  <textarea id="vocab"></textarea>
+
+  <label>练习题（西语）</label>
+  <input id="quizQuestionEs">
+  <label>练习题（英语）</label>
+  <input id="quizQuestionEn">
+  <label>选项（每行一个，格式：西语|英语|true/false）</label>
+  <textarea id="quizOptions"></textarea>
+
+  <button onclick="saveCurrentCourse()">保存当前课程修改</button>
+</div>
+
+<div class="card">
+  <h3>3. 导出文件</h3>
+  <button class="gold" onclick="downloadLessonsJs()">下载 lessons.js</button>
+  <p id="statusMsg" style="color:#285746;font-weight:bold;"></p>
+</div>
+
+<script src="lessons.js"></script>
+<script>
+let lessons = lessonsData;
+let currentIndex = 0;
+
+function renderCourseList() {
+  const list = document.getElementById("courseList");
+  list.innerHTML = "";
+  lessons.forEach((l, i) => {
+    const div = document.createElement("div");
+    div.className = "course-item";
+    div.innerHTML = `<span><strong>${l.titleZh}</strong> (${l.level} · ${l.day})</span>
+      <span>
+        <button onclick="selectCourse(${i})">编辑</button>
+        <button onclick="deleteCourse(${i})">删除</button>
+      </span>`;
+    list.appendChild(div);
+  });
+}
+
+function selectCourse(index) {
+  currentIndex = index;
+  const l = lessons[index];
+  document.getElementById("id").value = l.id;
+  document.getElementById("level").value = l.level;
+  document.getElementById("day").value = l.day;
+  document.getElementById("titleZh").value = l.titleZh;
+  document.getElementById("titleEs").value = l.titleEs;
+  document.getElementById("titleEn").value = l.titleEn;
+
+  document.getElementById("dialogue").value = l.dialogue.map(d => 
+    `${d.speaker}|${d.zh}|${d.pinyin}|${d.es}|${d.en}`
+  ).join("\n");
+
+  document.getElementById("grammarTitle").value = l.grammar.title;
+  document.getElementById("grammarEs").value = l.grammar.explanationEs;
+  document.getElementById("grammarEn").value = l.grammar.explanationEn;
+
+  document.getElementById("grammarExamples").value = (l.grammar.examples || []).map(e =>
+    `${e.zh}|${e.pinyin}|${e.es}|${e.en}`
+  ).join("\n");
+
+  document.getElementById("vocab").value = l.vocabulary.map(v =>
+    `${v.zh}|${v.pinyin}|${v.es}|${v.en}`
+  ).join("\n");
+
+  document.getElementById("quizQuestionEs").value = l.quiz.questionEs;
+  document.getElementById("quizQuestionEn").value = l.quiz.questionEn;
+  document.getElementById("quizOptions").value = l.quiz.options.map(o =>
+    `${o.es}|${o.en}|${o.correct}`
+  ).join("\n");
+  document.getElementById("statusMsg").textContent = "";
+}
+
+function addNewCourse() {
+  const num = lessons.length + 1;
+  const newLesson = {
+    id: "day" + String(num).padStart(2, "0"),
+    level: "HSK1",
+    day: "CLASE " + String(num).padStart(2, "0"),
+    titleZh: "新课程",
+    titleEs: "Nueva lección",
+    titleEn: "New lesson",
+    dialogue: [
+      { speaker: "A", zh: "你好。", pinyin: "Nǐ hǎo.", es: "Hola.", en: "Hello.", words: [{ zh: "你好", pinyin: "nǐ hǎo", en: "hello", es: "hola" }] }
+    ],
+    grammar: { title: "语法标题", explanationEs: "Explicación.", explanationEn: "Explanation.", examples: [] },
+    vocabulary: [],
+    quiz: {
+      questionEs: "¿Qué significa...?", questionEn: "What does... mean?",
+      options: [
+        { es: "A. Opción 1", en: "A. Option 1", correct: false },
+        { es: "B. Opción 2", en: "B. Option 2", correct: true },
+        { es: "C. Opción 3", en: "C. Option 3", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto!", resultCorrectEn: "Correct!",
+      resultWrongEs: "Inténtalo de nuevo.", resultWrongEn: "Try again."
+    }
+  };
+  lessons.push(newLesson);
+  renderCourseList();
+  selectCourse(lessons.length - 1);
+}
+
+function saveCurrentCourse() {
+  const l = lessons[currentIndex];
+  l.id = document.getElementById("id").value;
+  l.level = document.getElementById("level").value;
+  l.day = document.getElementById("day").value;
+  l.titleZh = document.getElementById("titleZh").value;
+  l.titleEs = document.getElementById("titleEs").value;
+  l.titleEn = document.getElementById("titleEn").value;
+
+  l.dialogue = document.getElementById("dialogue").value.split("\n").filter(Boolean).map(line => {
+    const p = line.split("|");
+    const zh = (p[1]||"").trim();
+    const pinyin = (p[2]||"").trim();
+    const es = (p[3]||"").trim();
+    const en = (p[4]||"").trim();
+    return { speaker: (p[0]||"A").trim(), zh, pinyin, es, en, words: [{ zh, pinyin, en, es }] };
+  });
+
+  l.grammar.title = document.getElementById("grammarTitle").value;
+  l.grammar.explanationEs = document.getElementById("grammarEs").value;
+  l.grammar.explanationEn = document.getElementById("grammarEn").value;
+  l.grammar.examples = document.getElementById("grammarExamples").value.split("\n").filter(Boolean).map(line => {
+    const p = line.split("|");
+    return { zh:(p[0]||"").trim(), pinyin:(p[1]||"").trim(), es:(p[2]||"").trim(), en:(p[3]||"").trim() };
+  });
+
+  l.vocabulary = document.getElementById("vocab").value.split("\n").filter(Boolean).map(line => {
+    const p = line.split("|");
+    return { zh:(p[0]||"").trim(), pinyin:(p[1]||"").trim(), es:(p[2]||"").trim(), en:(p[3]||"").trim() };
+  });
+
+  l.quiz.questionEs = document.getElementById("quizQuestionEs").value;
+  l.quiz.questionEn = document.getElementById("quizQuestionEn").value;
+  l.quiz.options = document.getElementById("quizOptions").value.split("\n").filter(Boolean).map(line => {
+    const p = line.split("|");
+    return { es:(p[0]||"").trim(), en:(p[1]||"").trim(), correct:(p[2]||"").trim() === "true" };
+  });
+
+  renderCourseList();
+  document.getElementById("statusMsg").textContent = "课程已保存到内存，请点击下方下载 lessons.js 导出。";
+}
+
+function deleteCourse(index) {
+  if (lessons.length <= 1) { alert("至少保留一节课。"); return; }
+  lessons.splice(index, 1);
+  if (currentIndex >= lessons.length) currentIndex = 0;
+  renderCourseList();
+  selectCourse(currentIndex);
+}
+
+function downloadLessonsJs() {
+  const content = "const lessonsData = " + JSON.stringify(lessons, null, 2) + ";\n";
+  const blob = new Blob([content], {type:"text/javascript"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "lessons.js";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  document.getElementById("statusMsg").textContent = "已下载 lessons.js，请上传到 GitHub 覆盖原文件。";
+}
+
+renderCourseList();
+selectCourse(0);
+</script>
+</body>
+</html>
