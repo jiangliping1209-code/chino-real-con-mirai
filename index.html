@@ -256,12 +256,17 @@ function renderLesson() {
     line.words.forEach(w => {
       chineseHtml += `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`;
     });
+
+    const audioHtml = line.audio
+      ? `<audio controls src="${line.audio}" style="margin-top:8px;width:100%;max-width:280px;"></audio>`
+      : `<button class="audio secondary" onclick="speak('${line.zh}')">▶ <span>${currentLanguage === "es" ? "Escuchar frase" : "Listen to sentence"}</span></button>`;
+
     lineDiv.innerHTML = `
       <div class="speaker">${line.speaker}</div>
       <div class="chinese">${chineseHtml}</div>
       <div class="pinyin">${line.pinyin}</div>
       <div class="translation">${currentLanguage === "es" ? line.es : line.en}</div>
-      <button class="audio secondary" onclick="speak('${line.zh}')">▶ <span>${currentLanguage === "es" ? "Escuchar frase" : "Listen to sentence"}</span></button>
+      ${audioHtml}
     `;
     dc.appendChild(lineDiv);
   });
