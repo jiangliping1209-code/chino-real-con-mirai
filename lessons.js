@@ -61,17 +61,11 @@ const lessonsData = [
         ]
       },
       {
-        "speaker": "安娜",
-        "zh": "是的，我是学生。",
-        "pinyin": "Shì de , wǒ shì xuéshēng.",
-        "es": "Sí, soy estudiante.",
-        "en": "Yes, I am a student.",
-        "words": [
-          {
-            "zh": "是的，我是学生。",
-            "pinyin": "Shì de , wǒ shì xuéshēng.",
-            "en": "Yes, I am a student.",
-            "es": "Sí, soy estudiante."
+        speaker: "安娜",
+        zh: "是，我是学生。",
+        pinyin: "Shì, wǒ shì xuéshēng.",
+        es: "Sí, soy estudiante.",
+        en: "Yes, I am a student.",
         words: [
           { zh: "是", pinyin: "shì", en: "yes / is", es: "sí" },
           { zh: "学生", pinyin: "xuéshēng", en: "student", es: "estudiante" }
