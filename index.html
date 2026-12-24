@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183d32">
+<title>CHINO REAL CON MIRAI | Learn Chinese</title>
+<meta name="description" content="Aprende chino real cada día con Mirai. Clases interactivas, lectura, pronunciación, vocabulario y gramática.">
+
+<style>
+:root {
+  --green:#183d32;
+  --green2:#285746;
+  --light:#f6f5ef;
+  --cream:#eeece1;
+  --gold:#bd9d65;
+  --ink:#26342e;
+  --muted:#788078;
+  --white:#fff;
+  --line:#e6e5dc;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--light);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+button {font:inherit;cursor:pointer}
+a {color:inherit;text-decoration:none}
+.header {
+  background:var(--green);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo {font-family:Georgia,serif;letter-spacing:2px;font-size:19px}
+.logo small {display:block;color:#d4c49f;font:10px Arial;letter-spacing:4px}
+.nav {display:flex;align-items:center;gap:25px;font-size:13px}
+.nav a:hover {color:#dfc795}
+.lang {
+  border:1px solid #a9b8ad;
+  color:white;
+  background:transparent;
+  padding:7px 13px;
+  border-radius:20px;
+}
+.hero {
+  background:var(--green);
+  color:white;
+  padding:75px 8% 85px;
+  text-align:center;
+}
+.eyebrow {
+  color:#d5bd8e;
+  letter-spacing:4px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+.hero h1 {
+  font:normal clamp(38px,6vw,65px) Georgia,serif;
+  line-height:1.15;
+  margin:20px 0;
+}
+.hero p {color:#d7e0d9;font-size:15px}
+.hero .cn {font-size:23px;margin-top:27px}
+.gold-line {width:55px;height:2px;background:var(--gold);margin:25px auto}
+.primary {
+  background:var(--gold);
+  color:#183d32;
+  border:0;
+  border-radius:3px;
+  padding:13px 25px;
+  font-weight:bold;
+  margin-top:17px;
+}
+.primary:hover {background:#d4b77e}
+.container {width:min(1100px,88%);margin:auto}
+.section {padding:65px 0}
+.section-title {
+  font:normal 32px Georgia,serif;
+  color:var(--green);
+  margin:5px 0 10px;
+}
+.subtitle {color:var(--muted);font-size:14px}
+.levels {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+  margin-top:28px;
+}
+.level {
+  background:white;
+  border:1px solid var(--line);
+  padding:17px 5px;
+  border-radius:5px;
+  color:var(--green);
+  transition:.2s;
+}
+.level strong {display:block;font:24px Georgia,serif}
+.level small {font-size:10px;color:var(--muted)}
+.level.active,.level:hover {
+  background:var(--green);
+  color:white;
+}
+.level.active small,.level:hover small {color:#d5bd8e}
+.lesson-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:30px;
+  margin-top:28px;
+}
+.lesson-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.tag {
+  color:#8c754a;
+  background:#f3eee3;
+  padding:6px 12px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.lesson-title {font:normal 29px Georgia,serif;color:var(--green);margin:18px 0 3px}
+.lesson-en {font-size:13px;color:var(--muted)}
+.progress {
+  height:5px;background:#ecebe4;border-radius:5px;margin:20px 0;
+}
+.progress span {display:block;width:10%;height:100%;background:var(--gold)}
+.dialogue {
+  background:#faf9f5;
+  padding:22px;
+  border-radius:5px;
+  margin-top:20px;
+}
+.line {padding:15px 0;border-bottom:1px solid var(--line)}
+.line:last-child {border:0}
+.speaker {color:var(--gold);font-size:12px;font-weight:bold}
+.chinese {font-size:23px;color:var(--green);margin:6px 0}
+.pinyin {font-size:13px;color:#8a8b81}
+.translation {font-size:14px;color:#555;margin-top:5px}
+.word {
+  cursor:pointer;
+  border-bottom:2px dotted var(--gold);
+  padding-bottom:2px;
+}
+.word:hover {background:#eee8d8}
+.audio-controls {display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.audio {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:4px;
+  padding:10px 15px;
+  font-size:13px;
+}
+.audio.secondary {
+  background:white;
+  color:var(--green);
+  border:1px solid var(--green);
+}
+.word-detail {
+  display:none;
+  background:#f0f3ed;
+  border-left:3px solid var(--gold);
+  padding:17px;
+  margin-top:18px;
+  border-radius:3px;
+}
+.word-detail.show {display:block}
+.word-detail h3 {margin:0;color:var(--green);font-size:24px}
+.word-detail p {margin:5px 0;font-size:13px}
+.learning-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  margin-top:25px;
+}
+.panel {
+  background:white;
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+.panel h3 {font:normal 22px Georgia,serif;color:var(--green);margin-top:0}
+.grammar-example {
+  background:#f8f7f1;
+  padding:12px;
+  margin-top:12px;
+  border-radius:3px;
+}
+.grammar-example strong {color:var(--green)}
+.vocab-table {width:100%;border-collapse:collapse;font-size:13px}
+.vocab-table td {padding:11px 5px;border-bottom:1px solid var(--line)}
+.vocab-table td:first-child {font-size:19px;color:var(--green)}
+.vocab-table small {display:block;color:var(--muted)}
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#faf9f5;
+  border:1px solid var(--line);
+  padding:12px;
+  margin:9px 0;
+  border-radius:4px;
+}
+.quiz-option:hover {border-color:var(--gold)}
+.quiz-result {font-size:14px;margin-top:12px;font-weight:bold}
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:30px;
+}
+.feature {
+  background:white;
+  padding:22px 15px;
+  text-align:center;
+  border:1px solid var(--line);
+}
+.feature .symbol {font-size:25px;color:var(--gold)}
+.feature h4 {color:var(--green);margin:10px 0 5px}
+.feature p {font-size:12px;color:var(--muted)}
+.footer {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:38px 15px;
+}
+.footer p {font-size:12px;color:#c5d0c8}
+@media(max-width:700px) {
+  .header {padding:16px 5%;flex-wrap:wrap}
+  .nav {gap:12px;font-size:11px}
+  .hero {padding:55px 6%}
+  .levels {grid-template-columns:repeat(3,1fr)}
+  .learning-grid {grid-template-columns:1fr}
+  .feature-grid {grid-template-columns:repeat(2,1fr)}
+  .lesson-card {padding:19px}
+  .section {padding:45px 0}
+}
+@media(max-width:400px) {
+  .nav {width:100%;justify-content:space-between}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="#" class="logo">
+    CHINO REAL
+    <small>CON MIRAI</small>
+  </a>
+  <nav class="nav">
+    <a href="#courses" data-es="Cursos" data-en="Courses">Cursos</a>
+    <a href="#lesson" data-es="Aprender" data-en="Learn">Aprender</a>
+    <a href="#vocabulary" data-es="Vocabulario" data-en="Vocabulary">Vocabulario</a>
+    <button class="lang" onclick="toggleLanguage()">ES / EN</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">CHINESE LEARNING PLATFORM</div>
+  <h1>CHINO REAL<br>CON MIRAI</h1>
+  <div class="gold-line"></div>
+  <p data-es="Aprende chino de verdad, un día a la vez."
+     data-en="Learn real Chinese, one day at a time.">
+     Aprende chino de verdad, un día a la vez.
+  </p>
+  <div class="cn">每天学习一点中文</div>
+  <button class="primary" onclick="document.getElementById('lesson').scrollIntoView()"
+    data-es="Comienza a aprender" data-en="Start learning">
+    Comienza a aprender
+  </button>
+</section>
+
+<main class="container">
+
+<section class="section" id="courses">
+  <div class="eyebrow">YOUR CHINESE JOURNEY</div>
+  <h2 class="section-title" data-es="Elige tu nivel" data-en="Choose your level">Elige tu nivel</h2>
+  <p class="subtitle" data-es="Aprende a tu propio ritmo, desde principiante hasta avanzado."
+     data-en="Learn at your own pace, from beginner to advanced.">
+     Aprende a tu propio ritmo, desde principiante hasta avanzado.
+  </p>
+  <div class="levels">
+    <button class="level active" onclick="selectLevel(this,'A1')"><strong>A1</strong><small>Principiante</small></button>
+    <button class="level" onclick="selectLevel(this,'A2')"><strong>A2</strong><small>Elemental</small></button>
+    <button class="level" onclick="selectLevel(this,'B1')"><strong>B1</strong><small>Intermedio</small></button>
+    <button class="level" onclick="selectLevel(this,'B2')"><strong>B2</strong><small>Intermedio alto</small></button>
+    <button class="level" onclick="selectLevel(this,'C1')"><strong>C1</strong><small>Avanzado</small></button>
+    <button class="level" onclick="selectLevel(this,'C2')"><strong>C2</strong><small>Maestría</small></button>
+  </div>
+</section>
+
+<section class="section" id="lesson">
+  <div class="eyebrow">YOUR DAILY CHINESE LESSON</div>
+  <h2 class="section-title" data-es="La lección de hoy" data-en="Today's lesson">La lección de hoy</h2>
+  <p class="subtitle" data-es="Lee, escucha, comprende y practica."
+     data-en="Read, listen, understand and practise.">
+     Lee, escucha, comprende y practica.
+  </p>
+
+  <div class="lesson-card">
+    <div class="lesson-top">
+      <span class="tag" id="levelTag">A1 · PRINCIPIANTE</span>
+      <span class="subtitle">DAY 01 / 30</span>
+    </div>
+
+    <h2 class="lesson-title">在中国餐厅点餐</h2>
+    <div class="lesson-en">Pedir comida en un restaurante chino</div>
+    <div class="progress"><span></span></div>
+
+    <div class="dialogue">
+      <div class="eyebrow">01 · READING & LISTENING</div>
+      <h3 data-es="Lee y escucha el diálogo" data-en="Read and listen to the dialogue">Lee y escucha el diálogo</h3>
+
+      <div class="line">
+        <div class="speaker">A</div>
+        <div class="chinese" data-sentence="你好，欢迎光临！">
+          <span class="word" onclick="showWord('你好','nǐ hǎo','hello','hola')">你好</span>，
+          <span class="word" onclick="showWord('欢迎','huānyíng','welcome','bienvenido')">欢迎</span>
+          <span class="word" onclick="showWord('光临','guānglín','to visit (polite)','visitar (formal)')">光临</span>！
+        </div>
+        <div class="pinyin">Nǐ hǎo, huānyíng guānglín!</div>
+        <div class="translation" data-es="¡Hola! ¡Bienvenido!" data-en="Hello! Welcome!">¡Hola! ¡Bienvenido!</div>
+        <button class="audio secondary" onclick="speak('你好，欢迎光临！')">▶ <span data-es="Escuchar frase" data-en="Listen to sentence">Escuchar frase</span></button>
+      </div>
+
+      <div class="line">
+        <div class="speaker">B</div>
+        <div class="chinese" data-sentence="你好，我想吃面条。">
+          <span class="word" onclick="showWord('你好','nǐ hǎo','hello','hola')">你好</span>，
+          <span class="word" onclick="showWord('我','wǒ','I / me','yo')">我</span>
+          <span class="word" onclick="showWord('想','xiǎng','to want / would like','querer')">想</span>
+          <span class="word" onclick="showWord('吃','chī','to eat','comer')">吃</span>
+          <span class="word" onclick="showWord('面条','miàntiáo','noodles','fideos')">面条</span>。
+        </div>
+        <div class="pinyin">Nǐ hǎo, wǒ xiǎng chī miàntiáo.</div>
+        <div class="translation" data-es="Hola, quiero comer fideos." data-en="Hello, I would like to eat noodles.">Hola, quiero comer fideos.</div>
+        <button class="audio secondary" onclick="speak('你好，我想吃面条。')">▶ <span data-es="Escuchar frase" data-en="Listen to sentence">Escuchar frase</span></button>
+      </div>
+
+      <div class="line">
+        <div class="speaker">A</div>
+        <div class="chinese" data-sentence="你想喝什么？">
+          <span class="word" onclick="showWord('你','nǐ','you','tú')">你</span>
+          <span class="word" onclick="showWord('想','xiǎng','to want','querer')">想</span>
+          <span class="word" onclick="showWord('喝','hē','to drink','beber')">喝</span>
+          <span class="word" onclick="showWord('什么','shénme','what','qué')">什么</span>？
+        </div>
+        <div class="pinyin">Nǐ xiǎng hē shénme?</div>
+        <div class="translation" data-es="¿Qué quieres beber?" data-en="What would you like to drink?">¿Qué quieres beber?</div>
+        <button class="audio secondary" onclick="speak('你想喝什么？')">▶ <span data-es="Escuchar frase" data-en="Listen to sentence">Escuchar frase</span></button>
+      </div>
+
+      <div class="line">
+        <div class="speaker">B</div>
+        <div class="chinese" data-sentence="我想喝茶。">
+          <span class="word" onclick="showWord('我','wǒ','I / me','yo')">我</span>
+          <span class="word" onclick="showWord('想','xiǎng','to want','querer')">想</span>
+          <span class="word" onclick="showWord('喝','hē','to drink','beber')">喝</span>
+          <span class="word" onclick="showWord('茶','chá','tea','té')">茶</span>。
+        </div>
+        <div class="pinyin">Wǒ xiǎng hē chá.</div>
+        <div class="translation" data-es="Quiero beber té." data-en="I would like to drink tea.">Quiero beber té.</div>
+        <button class="audio secondary" onclick="speak('我想喝茶。')">▶ <span data-es="Escuchar frase" data-en="Listen to sentence">Escuchar frase</span></button>
+      </div>
+
+      <div class="audio-controls">
+        <button class="audio" onclick="speak('你好，欢迎光临！你好，我想吃面条。你想喝什么？我想喝茶。')">▶ <span data-es="Escuchar todo" data-en="Play full dialogue">Escuchar todo</span></button>
+        <button class="audio secondary" onclick="speak('你好，欢迎光临！你好，我想吃面条。你想喝什么？我想喝茶。',0.7)">🐢 <span data-es="Velocidad lenta" data-en="Slow speed">Velocidad lenta</span></button>
+        <button class="audio secondary" onclick="stopSpeech()">■ <span data-es="Detener" data-en="Stop">Detener</span></button>
+      </div>
+
+      <div class="word-detail" id="wordDetail" aria-live="polite">
+        <h3 id="wordChinese"></h3>
+        <p id="wordPinyin"></p>
+        <p><strong>English:</strong> <span id="wordEnglish"></span></p>
+        <p><strong>Español:</strong> <span id="wordSpanish"></span></p>
+        <button class="audio secondary" onclick="speak(document.getElementById('wordChinese').textContent)">🔊 Pronunciation</button>
+      </div>
+      <p class="subtitle" data-es="Consejo: haz clic en cualquier palabra china para descubrir su significado."
+         data-en="Tip: click any Chinese word to discover its meaning.">
+         Consejo: haz clic en cualquier palabra china para descubrir su significado.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">UNDERSTAND CHINESE</div>
+  <h2 class="section-title" data-es="Aprende y comprende" data-en="Learn and understand">Aprende y comprende</h2>
+
+  <div class="learning-grid">
+    <div class="panel">
+      <h3>02 · Grammar / Gramática</h3>
+      <h4>想 + Verbo</h4>
+      <p data-es="想 (xiǎng) expresa deseo o intención. Se coloca antes del verbo."
+         data-en="想 (xiǎng) expresses a wish or intention. It comes before the verb.">
+         想 (xiǎng) expresa deseo o intención. Se coloca antes del verbo.
+      </p>
+      <div class="grammar-example">
+        <strong>我想吃面条。</strong>
+        <div class="pinyin">Wǒ xiǎng chī miàntiáo.</div>
+        <small data-es="Quiero comer fideos." data-en="I want to eat noodles.">Quiero comer fideos.</small>
+      </div>
+      <div class="grammar-example">
+        <strong>我想喝茶。</strong>
+        <div class="pinyin">Wǒ xiǎng hē chá.</div>
+        <small data-es="Quiero beber té." data-en="I want to drink tea.">Quiero beber té.</small>
+      </div>
+      <div class="grammar-example">
+        <strong>我想学习中文。</strong>
+        <div class="pinyin">Wǒ xiǎng xuéxí Zhōngwén.</div>
+        <small data-es="Quiero estudiar chino." data-en="I want to study Chinese.">Quiero estudiar chino.</small>
+      </div>
+    </div>
+
+    <div class="panel" id="vocabulary">
+      <h3>03 · Vocabulary / Vocabulario</h3>
+      <table class="vocab-table">
+        <tr><td>餐厅 <small>cāntīng</small></td><td>Restaurant / Restaurante</td></tr>
+        <tr><td>面条 <small>miàntiáo</small></td><td>Noodles / Fideos</td></tr>
+        <tr><td>米饭 <small>mǐfàn</small></td><td>Rice / Arroz</td></tr>
+        <tr><td>茶 <small>chá</small></td><td>Tea / Té</td></tr>
+        <tr><td>想 <small>xiǎng</small></td><td>Want / Querer</td></tr>
+        <tr><td>吃 <small>chī</small></td><td>Eat / Comer</td></tr>
+        <tr><td>喝 <small>hē</small></td><td>Drink / Beber</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">PRACTICE YOUR CHINESE</div>
+  <h2 class="section-title" data-es="Comprueba lo que has aprendido" data-en="Test what you've learned">Comprueba lo que has aprendido</h2>
+  <div class="panel">
+    <h3 data-es="¿Qué significa 想 (xiǎng)?" data-en="What does 想 (xiǎng) mean?">¿Qué significa 想 (xiǎng)?</h3>
+    <button class="quiz-option" onclick="checkAnswer(this,false)" data-es="A. Comer" data-en="A. To eat">A. Comer</button>
+    <button class="quiz-option" onclick="checkAnswer(this,true)" data-es="B. Querer" data-en="B. To want">B. Querer</button>
+    <button class="quiz-option" onclick="checkAnswer(this,false)" data-es="C. Beber" data-en="C. To drink">C. Beber</button>
+    <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">LEARN EVERY DAY</div>
+  <h2 class="section-title" data-es="Una nueva forma de aprender chino" data-en="A new way to learn Chinese">Una nueva forma de aprender chino</h2>
+  <div class="feature-grid">
+    <div class="feature"><div class="symbol">文</div><h4>Reading</h4><p data-es="Textos de la vida real." data-en="Real-life Chinese texts.">Textos de la vida real.</p></div>
+    <div class="feature"><div class="symbol">♫</div><h4>Listening</h4><p data-es="Escucha y mejora tu pronunciación." data-en="Listen and improve pronunciation.">Escucha y mejora tu pronunciación.</p></div>
+    <div class="feature"><div class="symbol">字</div><h4>Vocabulary</h4><p data-es="Descubre cada palabra." data-en="Discover every word.">Descubre cada palabra.</p></div>
+    <div class="feature"><div class="symbol">学</div><h4>Grammar</h4><p data-es="Comprende la estructura del chino." data-en="Understand Chinese structures.">Comprende la estructura del chino.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="logo">CHINO REAL <span style="color:#d5bd8e">CON MIRAI</span></div>
+  <p>Aprende chino de verdad · Learn real Chinese</p>
+  <p>© 2026 CHINO REAL CON MIRAI</p>
+</footer>
+
+<script>
+let currentLanguage = "es";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "es" ? "en" : "es";
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-es][data-en]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + currentLanguage);
+  });
+}
+
+function showWord(chinese,pinyin,english,spanish) {
+  document.getElementById("wordChinese").textContent = chinese;
+  document.getElementById("wordPinyin").textContent = "Pinyin: " + pinyin;
+  document.getElementById("wordEnglish").textContent = english;
+  document.getElementById("wordSpanish").textContent = spanish;
+  document.getElementById("wordDetail").classList.add("show");
+  document.getElementById("wordDetail").scrollIntoView({
+    behavior:"smooth",block:"nearest"
+  });
+}
+
+function speak(text,rate=0.9) {
+  if (!("speechSynthesis" in window)) {
+    alert("Tu navegador no admite la reproducción de voz.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "zh-CN";
+  utterance.rate = rate;
+  const voices = window.speechSynthesis.getVoices();
+  const chineseVoice = voices.find(v => v.lang.toLowerCase().startsWith("zh"));
+  if(chineseVoice) utterance.voice = chineseVoice;
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function checkAnswer(button,correct) {
+  const result = document.getElementById("quizResult");
+  if(correct) {
+    result.textContent = currentLanguage === "es"
+      ? "¡Correcto! 想 significa querer."
+      : "Correct! 想 means to want.";
+    result.style.color = "#285746";
+  } else {
+    result.textContent = currentLanguage === "es"
+      ? "Inténtalo de nuevo. ¡Tú puedes!"
+      : "Try again. You can do it!";
+    result.style.color = "#a45b48";
+  }
+}
+
+function selectLevel(button,level) {
+  document.querySelectorAll(".level").forEach(el=>el.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("levelTag").textContent =
+    level + " · " + (currentLanguage === "es" ? "NIVEL SELECCIONADO" : "SELECTED LEVEL");
+  document.getElementById("lesson").scrollIntoView({behavior:"smooth"});
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+</script>
+
+</body>
+</html>
