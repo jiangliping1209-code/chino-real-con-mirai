@@ -546,7 +546,7 @@ const lessonsData = [
     },
     vocabulary: [
       { zh: "想", pinyin: "xiǎng", es: "querer", en: "want" },
-      { zh: "喝", pinyin: "hē", en: "beber", en: "drink" },
+      { zh: "喝", pinyin: "hē", es: "beber", en: "drink" },
       { zh: "咖啡", pinyin: "kāfēi", es: "café", en: "coffee" },
       { zh: "茶", pinyin: "chá", es: "té", en: "tea" },
       { zh: "杯", pinyin: "bēi", es: "taza", en: "cup" },
@@ -934,9 +934,9 @@ const lessonsData = [
       resultCorrectEn: "Correct! 然后 means then.",
       resultWrongEs: "Inténtalo de nuevo.",
       resultWrongEn: "Try again."
-    }
-  }
-      {
+      }
+    },
+    {
     id: "hsk1_11",
     level: "HSK1",
     day: "CLASE 11",
