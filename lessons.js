@@ -1,7 +1,7 @@
 const lessonsData = [
   {
     id: "day01",
-    level: "A1",
+    level: "HSK1",
     day: "DAY 01 / 30",
     titleZh: "在中国餐厅点餐",
     titleEs: "Pedir comida en un restaurante chino",
