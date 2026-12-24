@@ -39,8 +39,6 @@ a {color:inherit;text-decoration:none}
 .level small {font-size:10px;color:var(--muted)}
 .level.active,.level:hover {background:var(--green);color:white;}
 .level.active small,.level:hover small {color:#d5bd8e}
-
-/* 课程切换列表 */
 .lesson-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px;margin-bottom:10px;}
 .lesson-item {background:white;border:1px solid var(--line);border-radius:5px;padding:14px 16px;cursor:pointer;transition:.2s;text-align:left;}
 .lesson-item:hover {border-color:var(--gold);}
@@ -48,7 +46,6 @@ a {color:inherit;text-decoration:none}
 .lesson-item.active small {color:#d5bd8e;}
 .lesson-item strong {display:block;font-size:15px;}
 .lesson-item small {display:block;font-size:11px;color:var(--muted);margin-top:3px;}
-
 .lesson-card {background:white;border:1px solid var(--line);border-radius:7px;padding:30px;margin-top:20px;}
 .lesson-top {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;}
 .tag {color:#8c754a;background:#f3eee3;padding:6px 12px;font-size:11px;letter-spacing:1px;}
@@ -249,35 +246,13 @@ function renderLesson() {
 
   const dc = document.getElementById("dialogueContainer");
   dc.innerHTML = "";
+
   l.dialogue.forEach(line => {
     const lineDiv = document.createElement("div");
     lineDiv.className = "line";
 
-    // 安全显示整句中文：不做会破坏 HTML 的正则替换
-    let chineseHtml = line.zh;
-
-    // 如果 words 存在，用安全方式把词包成可点击 span（按出现顺序、不重复替换）
-    if (Array.isArray(line.words) && line.words.length > 0) {
-      const tokens = [];
-      let rest = chineseHtml;
-      line.words.forEach(w => {
-        if (!w.zh) return;
-        const idx = rest.indexOf(w.zh);
-        if (idx !== -1) {
-          if (idx > 0) tokens.push(rest.slice(0, idx));
-          tokens.push({ word: w });
-          rest = rest.slice(idx + w.zh.length);
-        }
-      });
-      if (tokens.length > 0) {
-        tokens.push(rest);
-        chineseHtml = tokens.map(t => {
-          if (typeof t === "string") return t;
-          const w = t.word;
-          return `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`;
-        }).join("");
-      }
-    }
+    // 直接完整显示中文句子（含标点），不做危险的替换
+    const chineseHtml = line.zh;
 
     const audioHtml = line.audio
       ? `<audio controls src="${line.audio}" style="margin-top:8px;width:100%;max-width:280px;"></audio>`
