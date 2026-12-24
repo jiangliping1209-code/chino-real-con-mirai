@@ -89,8 +89,8 @@ const lessonsData = [
       ],
       resultCorrectEs: "¡Correcto! 想 significa querer.",
       resultCorrectEn: "Correct! 想 means to want.",
-      resultWrongEs: "Inténtalo de nuevo. ¡Tú puedes!",
-      resultWrongEn: "Try again. You can do it!"
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
     }
   },
   {
@@ -199,4 +199,120 @@ const lessonsData = [
         zh: "在前面，一直走。",
         pinyin: "Zài qiánmiàn, yìzhí zǒu.",
         es: "Está adelante, sigue recto.",
-       
+        en: "It's ahead, go straight.",
+        words: [
+          { zh: "在", pinyin: "zài", en: "at", es: "en" },
+          { zh: "前面", pinyin: "qiánmiàn", en: "ahead", es: "adelante" },
+          { zh: "一直", pinyin: "yìzhí", en: "straight", es: "recto" },
+          { zh: "走", pinyin: "zǒu", en: "walk", es: "caminar" }
+        ]
+      },
+      {
+        speaker: "A",
+        zh: "谢谢你！",
+        pinyin: "Xièxie nǐ!",
+        es: "¡Gracias!",
+        en: "Thank you!",
+        words: [
+          { zh: "谢谢", pinyin: "xièxie", en: "thank you", es: "gracias" },
+          { zh: "你", pinyin: "nǐ", en: "you", es: "tú" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "在哪里？ / Where is...?",
+      explanationEs: "Para preguntar dónde está algo, usa 在哪里 (zài nǎlǐ).",
+      explanationEn: "To ask where something is, use 在哪里 (zài nǎlǐ).",
+      examples: [
+        { zh: "地铁站在哪里？", pinyin: "Dìtiě zhàn zài nǎlǐ?", es: "¿Dónde está la estación de metro?", en: "Where is the subway station?" },
+        { zh: "洗手间在哪里？", pinyin: "Xǐshǒujiān zài nǎlǐ?", es: "¿Dónde está el baño?", en: "Where is the restroom?" }
+      ]
+    },
+    vocabulary: [
+      { zh: "地铁站", pinyin: "dìtiě zhàn", es: "estación de metro", en: "subway station" },
+      { zh: "哪里", pinyin: "nǎlǐ", es: "dónde", en: "where" },
+      { zh: "前面", pinyin: "qiánmiàn", es: "adelante", en: "ahead" },
+      { zh: "一直", pinyin: "yìzhí", es: "recto", en: "straight" },
+      { zh: "走", pinyin: "zǒu", es: "caminar", en: "walk" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 哪里 (nǎlǐ)?",
+      questionEn: "What does 哪里 (nǎlǐ) mean?",
+      options: [
+        { es: "A. Aquí", en: "A. Here", correct: false },
+        { es: "B. Dónde", en: "B. Where", correct: true },
+        { es: "C. Allí", en: "C. There", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 哪里 significa dónde.",
+      resultCorrectEn: "Correct! 哪里 means where.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  },
+  {
+    id: "day04",
+    level: "HSK1",
+    day: "DAY 04 / 30",
+    titleZh: "介绍朋友",
+    titleEs: "Presentar a un amigo",
+    titleEn: "Introducing a friend",
+    dialogue: [
+      {
+        speaker: "A",
+        zh: "这是我的朋友。",
+        pinyin: "Zhè shì wǒ de péngyou.",
+        es: "Este es mi amigo.",
+        en: "This is my friend.",
+        words: [
+          { zh: "这", pinyin: "zhè", en: "this", es: "este" },
+          { zh: "是", pinyin: "shì", en: "is", es: "es" },
+          { zh: "我的", pinyin: "wǒ de", en: "my", es: "mi" },
+          { zh: "朋友", pinyin: "péngyou", en: "friend", es: "amigo" }
+        ]
+      },
+      {
+        speaker: "B",
+        zh: "你好，很高兴认识你。",
+        pinyin: "Nǐ hǎo, hěn gāoxìng rènshi nǐ.",
+        es: "Hola, encantado de conocerte.",
+        en: "Hello, nice to meet you.",
+        words: [
+          { zh: "你好", pinyin: "nǐ hǎo", en: "hello", es: "hola" },
+          { zh: "很", pinyin: "hěn", en: "very", es: "muy" },
+          { zh: "高兴", pinyin: "gāoxìng", en: "happy", es: "feliz" },
+          { zh: "认识", pinyin: "rènshi", en: "to know", es: "conocer" },
+          { zh: "你", pinyin: "nǐ", en: "you", es: "tú" }
+        ]
+      }
+    ],
+    grammar: {
+      title: "这 / 那 + 是 + 名词 (This / That is...)",
+      explanationEs: "这 (zhè) significa esto/este, 那 (nà) significa eso/ese. Se usa con 是 (shì) para presentar.",
+      explanationEn: "这 (zhè) means this, 那 (nà) means that. Use them with 是 (shì) to introduce.",
+      examples: [
+        { zh: "这是我的朋友。", pinyin: "Zhè shì wǒ de péngyou.", es: "Este es mi amigo.", en: "This is my friend." },
+        { zh: "那是我的书。", pinyin: "Nà shì wǒ de shū.", es: "Ese es mi libro.", en: "That is my book." }
+      ]
+    },
+    vocabulary: [
+      { zh: "这", pinyin: "zhè", es: "este", en: "this" },
+      { zh: "是", pinyin: "shì", es: "es", en: "is" },
+      { zh: "朋友", pinyin: "péngyou", es: "amigo", en: "friend" },
+      { zh: "高兴", pinyin: "gāoxìng", es: "feliz", en: "happy" },
+      { zh: "认识", pinyin: "rènshi", es: "conocer", en: "know" }
+    ],
+    quiz: {
+      questionEs: "¿Qué significa 朋友 (péngyou)?",
+      questionEn: "What does 朋友 (péngyou) mean?",
+      options: [
+        { es: "A. Familia", en: "A. Family", correct: false },
+        { es: "B. Amigo", en: "B. Friend", correct: true },
+        { es: "C. Profesor", en: "C. Teacher", correct: false }
+      ],
+      resultCorrectEs: "¡Correcto! 朋友 significa amigo.",
+      resultCorrectEn: "Correct! 朋友 means friend.",
+      resultWrongEs: "Inténtalo de nuevo.",
+      resultWrongEn: "Try again."
+    }
+  }
+];
