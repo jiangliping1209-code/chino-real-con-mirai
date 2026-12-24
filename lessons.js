@@ -934,9 +934,9 @@ const lessonsData = [
       resultCorrectEn: "Correct! 然后 means then.",
       resultWrongEs: "Inténtalo de nuevo.",
       resultWrongEn: "Try again."
-    }
-  }
-      {
+     }
+  },
+  {
     id: "hsk1_11",
     level: "HSK1",
     day: "CLASE 11",
