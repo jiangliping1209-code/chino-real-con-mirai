@@ -930,13 +930,13 @@ const lessonsData = [
         { es: "B. Luego", en: "B. Then", correct: true },
         { es: "C. Levantarse", en: "C. Get up", correct: false }
       ],
-      resultCorrectEs: "¡Correcto! 然后 significa luego.",
+           resultCorrectEs: "¡Correcto! 然后 significa luego.",
       resultCorrectEn: "Correct! 然后 means then.",
       resultWrongEs: "Inténtalo de nuevo.",
       resultWrongEn: "Try again."
-      }
-    },
-    {
+    }
+  },
+  {
     id: "hsk1_11",
     level: "HSK1",
     day: "CLASE 11",
