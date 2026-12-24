@@ -249,18 +249,35 @@ function renderLesson() {
 
   const dc = document.getElementById("dialogueContainer");
   dc.innerHTML = "";
-   l.dialogue.forEach(line => {
+  l.dialogue.forEach(line => {
     const lineDiv = document.createElement("div");
     lineDiv.className = "line";
 
+    // 安全显示整句中文：不做会破坏 HTML 的正则替换
     let chineseHtml = line.zh;
-    line.words.forEach(w => {
-      const safeWord = w.zh.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(safeWord, 'g');
-      chineseHtml = chineseHtml.replace(regex, (match) => 
-        `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${match}</span>`
-      );
-    });
+
+    // 如果 words 存在，用安全方式把词包成可点击 span（按出现顺序、不重复替换）
+    if (Array.isArray(line.words) && line.words.length > 0) {
+      const tokens = [];
+      let rest = chineseHtml;
+      line.words.forEach(w => {
+        if (!w.zh) return;
+        const idx = rest.indexOf(w.zh);
+        if (idx !== -1) {
+          if (idx > 0) tokens.push(rest.slice(0, idx));
+          tokens.push({ word: w });
+          rest = rest.slice(idx + w.zh.length);
+        }
+      });
+      if (tokens.length > 0) {
+        tokens.push(rest);
+        chineseHtml = tokens.map(t => {
+          if (typeof t === "string") return t;
+          const w = t.word;
+          return `<span class="word" onclick="showWord('${w.zh}','${w.pinyin}','${w.en}','${w.es}')">${w.zh}</span>`;
+        }).join("");
+      }
+    }
 
     const audioHtml = line.audio
       ? `<audio controls src="${line.audio}" style="margin-top:8px;width:100%;max-width:280px;"></audio>`
@@ -275,8 +292,16 @@ function renderLesson() {
     `;
     dc.appendChild(lineDiv);
   });
+
   const fullText = l.dialogue.map(d => d.zh).join("");
-  document.getElementById("playAllBtn").onclick = () => speak(fullText);
+  document.getElementById("playAllBtn").onclick = () => {
+    if (l.audio) {
+      window.speechSynthesis.cancel();
+      new Audio(l.audio).play();
+    } else {
+      speak(fullText);
+    }
+  };
   document.getElementById("playSlowBtn").onclick = () => speak(fullText, 0.7);
 
   document.getElementById("grammarTitle").textContent = l.grammar.title;
